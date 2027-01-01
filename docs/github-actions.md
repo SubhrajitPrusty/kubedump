@@ -68,7 +68,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b chore/kubedump-refresh
           git commit -m "chore: kubedump refresh $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git push --force-with-lease origin chore/kubedump-refresh
+          # This workflow owns the branch, so replace whatever an earlier run left there.
+          git push --force origin chore/kubedump-refresh
           open_prs=$(gh pr list --head chore/kubedump-refresh --state open --json number --jq length)
           if [ "$open_prs" -eq 0 ]; then
             gh pr create \
